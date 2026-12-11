@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lloraditas · Correo confirmado</title>
+<style>
+:root { --bg:#EAF6FF; --card:#fff; --ink:#16324F; --muted:#5B7A99; --primary:#2E9FF0; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0E1C2B; --card:#16283B; --ink:#E6F2FF; --muted:#9DB6CF; --primary:#5BBDF7; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+.card { background:var(--card); border-radius:24px; padding: 24px 22px; }
+h1 { font-size: 30px; line-height:1.2; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 28px 0 6px; }
+p, li { color: var(--ink); }
+.muted { color: var(--muted); font-size: 14px; }
+a { color: var(--primary); }
+.logo { font-size: 40px; font-weight: 900; color: var(--primary); letter-spacing: -1px; margin-bottom: 12px; }
+ul { padding-left: 22px; }
+
+.it, .es { display:none; }
+html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, html[lang="es"] .es { display:inline; }
+</style>
+</head>
+<body>
+<main>
+<div class="logo"><span class="en">piantini</span><span class="it">piantini</span><span class="es">lloraditas</span></div>
+<div class="card">
+<h1><span class="en">Email confirmed</span><span class="it">Email confermata</span><span class="es">Correo confirmado</span></h1>
+<p><span class="en">All set. You can close this page and go back to the piantini app.</span>
+<span class="it">Fatto. Puoi chiudere questa pagina e tornare nell’app piantini.</span>
+<span class="es">Listo. Puedes cerrar esta página y volver a la app lloraditas.</span></p>
+</div>
+</main>
+<script>
+
+  function setLang(l, save) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    if (save) try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var nav = (navigator.language || '').toLowerCase().slice(0, 2);
+  setLang(saved === 'it' || saved === 'en' || saved === 'es' ? saved : 'es');
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
+</script>
+</body>
+</html>
